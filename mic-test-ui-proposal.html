@@ -1,0 +1,260 @@
+<div id="mic-ui-proposal" class="viz-carousel" aria-label="Đề xuất bố cục phần mềm kiểm thử mic" data-previous-label="Phương án trước" data-next-label="Phương án sau">
+  <style>
+    #mic-ui-proposal .mic-window {
+      --mic-bg: light-dark(#eef2f5, #121a21);
+      --mic-surface: light-dark(#ffffff, #1c2731);
+      --mic-surface-2: light-dark(#f5f8fa, #202d38);
+      --mic-line: light-dark(#d8e0e6, #34434f);
+      --mic-text: light-dark(#15232d, #e8eef2);
+      --mic-muted: light-dark(#60717e, #a3b0ba);
+      --mic-teal: light-dark(#087f8c, #55c4c9);
+      --mic-teal-soft: light-dark(#def3f3, #183b41);
+      --mic-blue: light-dark(#365dc7, #8aa5ff);
+      --mic-blue-soft: light-dark(#e8edff, #263352);
+      --mic-green: light-dark(#26784f, #78d2a1);
+      --mic-green-soft: light-dark(#e3f4eb, #1d3a2c);
+      --mic-amber: light-dark(#9b6515, #f0bf68);
+      --mic-amber-soft: light-dark(#fff1d6, #40331d);
+      color-scheme: light dark;
+      color: var(--mic-text);
+      background: var(--mic-bg);
+      border: 1px solid var(--mic-line);
+      border-radius: 14px;
+      overflow: hidden;
+      font: 13px/1.45 Inter, ui-sans-serif, system-ui, sans-serif;
+      box-shadow: 0 16px 40px light-dark(#14232d18, #00000040);
+    }
+    #mic-ui-proposal * { box-sizing: border-box; }
+    #mic-ui-proposal .mic-topbar {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 16px;
+      background: var(--mic-surface);
+      border-bottom: 1px solid var(--mic-line);
+    }
+    #mic-ui-proposal .mic-brand { display: flex; align-items: center; gap: 10px; min-width: 215px; }
+    #mic-ui-proposal .mic-logo {
+      width: 31px; height: 31px; border-radius: 9px; display: grid; place-items: center;
+      color: var(--mic-teal); background: var(--mic-teal-soft); font-weight: 700; letter-spacing: -.04em;
+    }
+    #mic-ui-proposal .mic-brand-name { font-weight: 650; font-size: 14px; letter-spacing: -.01em; }
+    #mic-ui-proposal .mic-brand-sub { color: var(--mic-muted); font-size: 11px; }
+    #mic-ui-proposal .mic-session { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; color: var(--mic-muted); }
+    #mic-ui-proposal .mic-chip {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 25px; padding: 3px 9px;
+      border-radius: 999px; background: var(--mic-surface-2); color: var(--mic-text); white-space: nowrap;
+    }
+    #mic-ui-proposal .mic-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mic-green); }
+    #mic-ui-proposal .mic-top-actions { display: flex; align-items: center; gap: 7px; }
+    #mic-ui-proposal .mic-btn {
+      min-height: 31px; border: 1px solid var(--mic-line); border-radius: 7px; padding: 5px 10px;
+      background: var(--mic-surface); color: var(--mic-text); font: inherit; white-space: nowrap;
+    }
+    #mic-ui-proposal .mic-btn.primary { border-color: transparent; background: var(--mic-teal); color: light-dark(#fff, #08272b); font-weight: 650; }
+    #mic-ui-proposal .mic-btn.stop { border-color: transparent; background: light-dark(#bd413d, #d76560); color: white; font-weight: 650; }
+    #mic-ui-proposal .mic-body { display: grid; min-height: 610px; background: var(--mic-bg); }
+    #mic-ui-proposal .layout-split .mic-body { grid-template-columns: 188px minmax(0, 1fr) 280px; }
+    #mic-ui-proposal .mic-nav { background: var(--mic-surface); border-right: 1px solid var(--mic-line); padding: 14px 9px; }
+    #mic-ui-proposal .mic-nav-title { padding: 0 8px 9px; color: var(--mic-muted); font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    #mic-ui-proposal .mic-case {
+      display: flex; align-items: center; justify-content: space-between; gap: 7px; width: 100%;
+      border: 0; border-radius: 7px; padding: 8px; background: transparent; color: var(--mic-text); text-align: left; font: inherit;
+    }
+    #mic-ui-proposal .mic-case.active { background: var(--mic-blue-soft); color: var(--mic-blue); font-weight: 650; }
+    #mic-ui-proposal .mic-case-id { font-size: 10px; color: var(--mic-muted); white-space: nowrap; }
+    #mic-ui-proposal .mic-case.active .mic-case-id { color: var(--mic-blue); }
+    #mic-ui-proposal .mic-case-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #mic-ui-proposal .mic-case-state { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--mic-line); }
+    #mic-ui-proposal .mic-case-state.done { background: var(--mic-green); }
+    #mic-ui-proposal .mic-nav-foot { margin: 14px 8px 0; padding-top: 11px; border-top: 1px solid var(--mic-line); color: var(--mic-muted); font-size: 11px; }
+    #mic-ui-proposal .mic-guide { min-width: 0; padding: 16px; }
+    #mic-ui-proposal .mic-guide-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    #mic-ui-proposal .mic-overline { color: var(--mic-muted); font-size: 11px; }
+    #mic-ui-proposal .mic-title { margin: 3px 0 0; font-size: 19px; line-height: 1.25; letter-spacing: -.02em; }
+    #mic-ui-proposal .mic-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    #mic-ui-proposal .mic-badge { padding: 3px 8px; border-radius: 999px; background: var(--mic-amber-soft); color: var(--mic-amber); font-size: 10px; font-weight: 650; white-space: nowrap; }
+    #mic-ui-proposal .mic-badge.blue { background: var(--mic-blue-soft); color: var(--mic-blue); }
+    #mic-ui-proposal .mic-requirement { margin-top: 8px; color: var(--mic-muted); font-size: 11px; }
+    #mic-ui-proposal .mic-guide-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(190px, .85fr); gap: 12px; margin-top: 15px; }
+    #mic-ui-proposal .mic-section-title { margin: 0 0 7px; font-size: 12px; font-weight: 650; }
+    #mic-ui-proposal .mic-copy { color: var(--mic-muted); font-size: 11px; }
+    #mic-ui-proposal .mic-setup { background: var(--mic-surface); border: 1px solid var(--mic-line); border-radius: 9px; padding: 11px; }
+    #mic-ui-proposal .mic-setup-row { display: flex; justify-content: space-between; gap: 9px; padding: 5px 0; border-bottom: 1px solid var(--mic-line); }
+    #mic-ui-proposal .mic-setup-row:last-child { border-bottom: 0; }
+    #mic-ui-proposal .mic-setup-label { color: var(--mic-muted); }
+    #mic-ui-proposal .mic-setup-value { text-align: right; font-weight: 550; }
+    #mic-ui-proposal .mic-map { min-height: 128px; display: grid; place-items: center; background: var(--mic-surface); border: 1px solid var(--mic-line); border-radius: 9px; padding: 8px; }
+    #mic-ui-proposal .mic-room { position: relative; width: 150px; height: 102px; border: 1px dashed var(--mic-line); border-radius: 50%; }
+    #mic-ui-proposal .mic-center { position: absolute; left: 50%; top: 50%; width: 31px; height: 9px; transform: translate(-50%, -50%); border-radius: 7px; background: var(--mic-teal); box-shadow: 0 0 0 5px var(--mic-teal-soft); }
+    #mic-ui-proposal .mic-pin { position: absolute; top: 50%; width: 5px; height: 5px; border-radius: 50%; background: light-dark(#efffff, #102b2e); transform: translateY(-50%); }
+    #mic-ui-proposal .mic-pin.p1 { left: 5px; } #mic-ui-proposal .mic-pin.p2 { left: 12px; } #mic-ui-proposal .mic-pin.p3 { right: 12px; } #mic-ui-proposal .mic-pin.p4 { right: 5px; }
+    #mic-ui-proposal .mic-speaker { position: absolute; left: 21px; top: 6px; width: 11px; height: 11px; border: 2px solid var(--mic-blue); border-radius: 50%; background: var(--mic-blue-soft); }
+    #mic-ui-proposal .mic-angle { position: absolute; left: 36px; top: 8px; color: var(--mic-blue); font-size: 10px; }
+    #mic-ui-proposal .mic-radius { position: absolute; left: 28px; top: 45px; width: 43px; border-top: 1px solid var(--mic-blue); transform: rotate(32deg); transform-origin: left; }
+    #mic-ui-proposal .mic-room-caption { position: absolute; right: -2px; bottom: -15px; color: var(--mic-muted); font-size: 9px; }
+    #mic-ui-proposal .mic-steps { margin-top: 14px; background: var(--mic-surface); border: 1px solid var(--mic-line); border-radius: 9px; padding: 11px; }
+    #mic-ui-proposal .mic-step { display: grid; grid-template-columns: 20px 1fr auto; align-items: start; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--mic-line); }
+    #mic-ui-proposal .mic-step:last-child { border-bottom: 0; }
+    #mic-ui-proposal .mic-step-num { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--mic-surface-2); color: var(--mic-muted); font-size: 10px; }
+    #mic-ui-proposal .mic-step.active .mic-step-num { background: var(--mic-teal); color: white; }
+    #mic-ui-proposal .mic-step.done .mic-step-num { background: var(--mic-green-soft); color: var(--mic-green); }
+    #mic-ui-proposal .mic-step-text { font-size: 11px; }
+    #mic-ui-proposal .mic-step-sub { margin-top: 2px; color: var(--mic-muted); font-size: 10px; }
+    #mic-ui-proposal .mic-step-state { color: var(--mic-muted); font-size: 10px; white-space: nowrap; }
+    #mic-ui-proposal .mic-inline-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    #mic-ui-proposal .mic-log { min-width: 0; background: var(--mic-surface); border-left: 1px solid var(--mic-line); padding: 14px 12px; }
+    #mic-ui-proposal .mic-log-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    #mic-ui-proposal .mic-log-title { margin: 0; font-size: 13px; font-weight: 650; }
+    #mic-ui-proposal .mic-running { color: var(--mic-green); font-size: 10px; font-weight: 650; }
+    #mic-ui-proposal .mic-progress-label { display: flex; justify-content: space-between; margin: 13px 0 6px; color: var(--mic-muted); font-size: 10px; }
+    #mic-ui-proposal .mic-progress-track { height: 5px; overflow: hidden; border-radius: 99px; background: var(--mic-surface-2); }
+    #mic-ui-proposal .mic-progress-fill { height: 100%; width: 38%; border-radius: inherit; background: var(--mic-teal); }
+    #mic-ui-proposal .mic-log-list { margin-top: 15px; }
+    #mic-ui-proposal .mic-log-item { display: grid; grid-template-columns: 41px 9px 1fr; gap: 7px; padding: 8px 0; border-bottom: 1px solid var(--mic-line); font-size: 10px; }
+    #mic-ui-proposal .mic-time { color: var(--mic-muted); font-variant-numeric: tabular-nums; }
+    #mic-ui-proposal .mic-log-mark { width: 6px; height: 6px; margin-top: 4px; border-radius: 50%; background: var(--mic-line); }
+    #mic-ui-proposal .mic-log-mark.good { background: var(--mic-green); }
+    #mic-ui-proposal .mic-log-mark.current { background: var(--mic-teal); }
+    #mic-ui-proposal .mic-log-mark.warn { background: var(--mic-amber); }
+    #mic-ui-proposal .mic-log-message { color: var(--mic-text); }
+    #mic-ui-proposal .mic-log-detail { margin-top: 2px; color: var(--mic-muted); }
+    #mic-ui-proposal .mic-log-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
+    #mic-ui-proposal .mic-log-actions .mic-btn { padding-inline: 8px; font-size: 10px; }
+    #mic-ui-proposal .layout-docked .mic-body { grid-template-columns: 190px minmax(0, 1fr); grid-template-rows: minmax(430px, auto) 170px; }
+    #mic-ui-proposal .layout-docked .mic-nav { grid-row: 1 / 3; }
+    #mic-ui-proposal .layout-docked .mic-guide { grid-column: 2; grid-row: 1; }
+    #mic-ui-proposal .layout-docked .mic-log { grid-column: 2; grid-row: 2; border-left: 0; border-top: 1px solid var(--mic-line); padding: 10px 16px; }
+    #mic-ui-proposal .layout-docked .mic-log-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; margin-top: 5px; }
+    #mic-ui-proposal .layout-docked .mic-log-item { padding: 5px 0; }
+    #mic-ui-proposal .layout-docked .mic-log-actions { position: absolute; right: 20px; margin-top: -25px; }
+    #mic-ui-proposal .mic-window { position: relative; }
+    @media (max-width: 900px) {
+      #mic-ui-proposal .layout-split .mic-body { grid-template-columns: 160px minmax(0, 1fr); }
+      #mic-ui-proposal .layout-split .mic-log { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--mic-line); }
+      #mic-ui-proposal .layout-docked .mic-body { grid-template-columns: 160px minmax(0, 1fr); }
+      #mic-ui-proposal .layout-docked .mic-log-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #mic-ui-proposal .mic-session { display: none; }
+    }
+    @media (max-width: 620px) {
+      #mic-ui-proposal .mic-topbar { align-items: flex-start; flex-wrap: wrap; }
+      #mic-ui-proposal .mic-brand { min-width: 0; }
+      #mic-ui-proposal .mic-top-actions { margin-left: auto; }
+      #mic-ui-proposal .layout-split .mic-body,
+      #mic-ui-proposal .layout-docked .mic-body { display: block; }
+      #mic-ui-proposal .mic-nav { border-right: 0; border-bottom: 1px solid var(--mic-line); }
+      #mic-ui-proposal .mic-nav-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+      #mic-ui-proposal .mic-nav-foot { display: none; }
+      #mic-ui-proposal .mic-guide-grid { grid-template-columns: 1fr; }
+      #mic-ui-proposal .mic-log { border-left: 0; border-top: 1px solid var(--mic-line); }
+      #mic-ui-proposal .layout-docked .mic-log-list { display: block; }
+      #mic-ui-proposal .layout-docked .mic-log-actions { position: static; margin-top: 12px; }
+    }
+  </style>
+
+  <section class="mic-window layout-split" data-variant="Chia ba vùng" aria-label="Bố cục chia ba vùng: test case, hướng dẫn và log">
+    <header class="mic-topbar">
+      <div class="mic-brand"><div class="mic-logo">HK</div><div><div class="mic-brand-name">MIC Array Test</div><div class="mic-brand-sub">Phiên test · PB1 · MIC-008</div></div></div>
+      <div class="mic-session"><span class="mic-chip"><span class="mic-dot"></span>HK MIC kết nối</span><span class="mic-chip">48 kHz · Stereo</span><span class="mic-chip">Run 03</span></div>
+      <div class="mic-top-actions"><button class="mic-btn">Lưu phiên</button><button class="mic-btn">Xuất báo cáo</button></div>
+    </header>
+    <div class="mic-body">
+      <nav class="mic-nav" aria-label="Danh sách test case">
+        <div class="mic-nav-title">Microphone · 10 cases</div>
+        <div class="mic-nav-list">
+          <button class="mic-case"><span><span class="mic-case-id">MIC-001</span><br><span class="mic-case-name">Loại &amp; số lượng</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-002</span><br><span class="mic-case-name">Đáp tuyến tần số</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-003</span><br><span class="mic-case-name">SNR</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-004</span><br><span class="mic-case-name">Maximum SPL / THD</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-005</span><br><span class="mic-case-name">Dynamic range</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-006</span><br><span class="mic-case-name">Sensitivity matching</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-007</span><br><span class="mic-case-name">PDM / mapping</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case active"><span><span class="mic-case-id">MIC-008</span><br><span class="mic-case-name">Vùng thu 360°</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-009</span><br><span class="mic-case-name">Robot chuyển động</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-010</span><br><span class="mic-case-name">Cơ khí / acoustic mesh</span></span><i class="mic-case-state"></i></button>
+        </div>
+        <div class="mic-nav-foot">Đã hoàn thành <strong>2 / 10</strong><br>1 case đang chạy</div>
+      </nav>
+
+      <main class="mic-guide">
+        <div class="mic-guide-head">
+          <div><div class="mic-overline">MIC-008 · AFE Req. 4.1</div><h1 class="mic-title">Đánh giá vùng thu 360°</h1><div class="mic-requirement">Ưu tiên Critical · Trạng thái: In Progress</div></div>
+          <div class="mic-badges"><span class="mic-badge">Bước 2 / 5</span><span class="mic-badge blue">Góc 45° · Lượt 2 / 3</span></div>
+        </div>
+
+        <div class="mic-guide-grid">
+          <section>
+            <h2 class="mic-section-title">Hướng dẫn tester</h2>
+            <div class="mic-copy">Đặt module/robot ở tâm vùng thử. Đưa loa đến từng góc theo sơ đồ; giữ nguyên khoảng cách và mức SPL giữa các lượt.</div>
+            <div class="mic-map" role="img" aria-label="Sơ đồ bố trí: mic ở tâm, loa ở góc 45 độ, cùng bán kính đo">
+              <div class="mic-room"><div class="mic-center"><i class="mic-pin p1"></i><i class="mic-pin p2"></i><i class="mic-pin p3"></i><i class="mic-pin p4"></i></div><div class="mic-speaker"></div><div class="mic-angle">45°</div><div class="mic-radius"></div><div class="mic-room-caption">cùng khoảng cách</div></div>
+            </div>
+          </section>
+          <section class="mic-setup">
+            <h2 class="mic-section-title">Setup hiện tại</h2>
+            <div class="mic-setup-row"><span class="mic-setup-label">DUT</span><span class="mic-setup-value">PB1 · Unit 004</span></div>
+            <div class="mic-setup-row"><span class="mic-setup-label">Khoảng cách</span><span class="mic-setup-value">Chưa nhập</span></div>
+            <div class="mic-setup-row"><span class="mic-setup-label">SPL nguồn</span><span class="mic-setup-value">Chưa nhập</span></div>
+            <div class="mic-setup-row"><span class="mic-setup-label">Sample rate</span><span class="mic-setup-value">48 kHz</span></div>
+            <div class="mic-setup-row"><span class="mic-setup-label">Lặp lại</span><span class="mic-setup-value">3 lượt / góc</span></div>
+          </section>
+        </div>
+
+        <section class="mic-steps">
+          <h2 class="mic-section-title">Các bước thực hiện</h2>
+          <div class="mic-step done"><span class="mic-step-num">✓</span><div class="mic-step-text">Cố định robot/module ở tâm<div class="mic-step-sub">Không thay đổi hướng lắp giữa các góc.</div></div><span class="mic-step-state">Hoàn tất</span></div>
+          <div class="mic-step active"><span class="mic-step-num">2</span><div class="mic-step-text">Đặt loa tại góc 45°<div class="mic-step-sub">Xác nhận khoảng cách và SPL trước khi ghi.</div></div><span class="mic-step-state">Đang làm</span></div>
+          <div class="mic-step"><span class="mic-step-num">3</span><div class="mic-step-text">Phát cùng nội dung và thu âm<div class="mic-step-sub">Giữ nội dung, âm lượng và vị trí nguồn không đổi.</div></div><span class="mic-step-state">Chờ</span></div>
+          <div class="mic-step"><span class="mic-step-num">4</span><div class="mic-step-text">Lặp đủ 3 lượt, chuyển sang góc kế tiếp<div class="mic-step-sub">0°, 45°, 90° … 315°.</div></div><span class="mic-step-state">Chờ</span></div>
+          <div class="mic-inline-actions"><button class="mic-btn">← Bước trước</button><button class="mic-btn primary">Bắt đầu lượt ghi</button><button class="mic-btn">Đánh dấu bước xong →</button></div>
+        </section>
+      </main>
+
+      <aside class="mic-log" aria-label="Log tiến trình">
+        <div class="mic-log-head"><h2 class="mic-log-title">Log tiến trình</h2><span class="mic-running">● RUNNING</span></div>
+        <div class="mic-progress-label"><span>Góc 45° · lượt 2/3</span><span>3/24 lượt</span></div><div class="mic-progress-track" role="progressbar" aria-label="Tiến độ test MIC-008" aria-valuenow="3" aria-valuemin="0" aria-valuemax="24"><div class="mic-progress-fill"></div></div>
+        <div class="mic-log-list" aria-live="polite">
+          <div class="mic-log-item"><span class="mic-time">10:42:06</span><i class="mic-log-mark good"></i><div><div class="mic-log-message">Source HK MIC sẵn sàng</div><div class="mic-log-detail">48 kHz · 2 channels</div></div></div>
+          <div class="mic-log-item"><span class="mic-time">10:42:18</span><i class="mic-log-mark good"></i><div><div class="mic-log-message">MIC-008 bắt đầu</div><div class="mic-log-detail">DUT PB1 · Unit 004</div></div></div>
+          <div class="mic-log-item"><span class="mic-time">10:43:02</span><i class="mic-log-mark good"></i><div><div class="mic-log-message">Lượt 1/3 đã lưu</div><div class="mic-log-detail">Evidence: MIC-008_045_run01.wav</div></div></div>
+          <div class="mic-log-item"><span class="mic-time">10:43:41</span><i class="mic-log-mark current"></i><div><div class="mic-log-message">Đang thu lượt 2/3</div><div class="mic-log-detail">00:12 · đang ghi WAV</div></div></div>
+          <div class="mic-log-item"><span class="mic-time">—</span><i class="mic-log-mark"></i><div><div class="mic-log-message">Chờ xác nhận tester</div><div class="mic-log-detail">SPL / khoảng cách chưa nhập</div></div></div>
+        </div>
+        <div class="mic-log-actions"><button class="mic-btn">Đánh dấu sự kiện</button><button class="mic-btn stop">Dừng lượt</button></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="mic-window layout-docked" data-variant="Log ghim dưới" aria-label="Bố cục log ghim phía dưới màn hình" hidden>
+    <header class="mic-topbar">
+      <div class="mic-brand"><div class="mic-logo">HK</div><div><div class="mic-brand-name">MIC Array Test</div><div class="mic-brand-sub">Phiên test · PB1 · MIC-008</div></div></div>
+      <div class="mic-session"><span class="mic-chip"><span class="mic-dot"></span>HK MIC kết nối</span><span class="mic-chip">48 kHz · Stereo</span><span class="mic-chip">Run 03</span></div>
+      <div class="mic-top-actions"><button class="mic-btn">Lưu phiên</button><button class="mic-btn">Xuất báo cáo</button></div>
+    </header>
+    <div class="mic-body">
+      <nav class="mic-nav" aria-label="Danh sách test case">
+        <div class="mic-nav-title">Microphone · 10 cases</div>
+        <div class="mic-nav-list">
+          <button class="mic-case"><span><span class="mic-case-id">MIC-001</span><br><span class="mic-case-name">Loại &amp; số lượng</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-002</span><br><span class="mic-case-name">Đáp tuyến tần số</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-003</span><br><span class="mic-case-name">SNR</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-004</span><br><span class="mic-case-name">Maximum SPL / THD</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-005</span><br><span class="mic-case-name">Dynamic range</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-006</span><br><span class="mic-case-name">Sensitivity matching</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-007</span><br><span class="mic-case-name">PDM / mapping</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case active"><span><span class="mic-case-id">MIC-008</span><br><span class="mic-case-name">Vùng thu 360°</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-009</span><br><span class="mic-case-name">Robot chuyển động</span></span><i class="mic-case-state"></i></button>
+          <button class="mic-case"><span><span class="mic-case-id">MIC-010</span><br><span class="mic-case-name">Cơ khí / acoustic mesh</span></span><i class="mic-case-state"></i></button>
+        </div>
+      </nav>
+      <main class="mic-guide">
+        <div class="mic-guide-head"><div><div class="mic-overline">MIC-008 · AFE Req. 4.1</div><h1 class="mic-title">Đánh giá vùng thu 360°</h1><div class="mic-requirement">Giữ nguyên khoảng cách/SPL · 8 góc · 3 lượt mỗi góc</div></div><div class="mic-badges"><span class="mic-badge">Bước 2 / 5</span><span class="mic-badge blue">Góc 45° · Lượt 2 / 3</span></div></div>
+        <div class="mic-guide-grid"><section><h2 class="mic-section-title">Hướng dẫn tester</h2><div class="mic-copy">Đặt DUT ở tâm. Chuyển loa quanh DUT theo sơ đồ, không thay đổi SPL hoặc bán kính. Đính kèm kết quả sound-level meter nếu có.</div><div class="mic-map" role="img" aria-label="Sơ đồ thử góc với DUT ở tâm và loa tại 45 độ"><div class="mic-room"><div class="mic-center"><i class="mic-pin p1"></i><i class="mic-pin p2"></i><i class="mic-pin p3"></i><i class="mic-pin p4"></i></div><div class="mic-speaker"></div><div class="mic-angle">45°</div><div class="mic-radius"></div><div class="mic-room-caption">bán kính cố định</div></div></div></section><section class="mic-setup"><h2 class="mic-section-title">Setup hiện tại</h2><div class="mic-setup-row"><span class="mic-setup-label">DUT / revision</span><span class="mic-setup-value">Unit 004 · PB1</span></div><div class="mic-setup-row"><span class="mic-setup-label">Khoảng cách</span><span class="mic-setup-value">Chưa nhập</span></div><div class="mic-setup-row"><span class="mic-setup-label">SPL nguồn</span><span class="mic-setup-value">Chưa nhập</span></div><div class="mic-setup-row"><span class="mic-setup-label">Người test</span><span class="mic-setup-value">Chưa nhập</span></div></section></div>
+        <section class="mic-steps"><h2 class="mic-section-title">Trình tự test</h2><div class="mic-step done"><span class="mic-step-num">✓</span><div class="mic-step-text">Cố định DUT ở tâm vùng thử<div class="mic-step-sub">Ghi lại hướng 0° làm mốc.</div></div><span class="mic-step-state">Hoàn tất</span></div><div class="mic-step active"><span class="mic-step-num">2</span><div class="mic-step-text">Đặt loa ở góc 45°<div class="mic-step-sub">Xác nhận khoảng cách và SPL.</div></div><span class="mic-step-state">Đang làm</span></div><div class="mic-step"><span class="mic-step-num">3</span><div class="mic-step-text">Thu đủ 3 lượt và chuyển góc<div class="mic-step-sub">Mỗi lần thu tạo WAV và log tương ứng.</div></div><span class="mic-step-state">Chờ</span></div><div class="mic-inline-actions"><button class="mic-btn">← Bước trước</button><button class="mic-btn primary">Bắt đầu lượt ghi</button><button class="mic-btn">Đánh dấu bước xong →</button></div></section>
+      </main>
+      <aside class="mic-log" aria-label="Log tiến trình"><div class="mic-log-head"><h2 class="mic-log-title">Log tiến trình</h2><span class="mic-running">● RUNNING</span></div><div class="mic-progress-label"><span>Tiến độ MIC-008</span><span>3/24 lượt</span></div><div class="mic-progress-track" role="progressbar" aria-label="Tiến độ MIC-008" aria-valuenow="3" aria-valuemin="0" aria-valuemax="24"><div class="mic-progress-fill"></div></div><div class="mic-log-list" aria-live="polite"><div class="mic-log-item"><span class="mic-time">10:42:06</span><i class="mic-log-mark good"></i><div><div class="mic-log-message">Source HK MIC sẵn sàng</div><div class="mic-log-detail">48 kHz · stereo</div></div></div><div class="mic-log-item"><span class="mic-time">10:42:18</span><i class="mic-log-mark good"></i><div><div class="mic-log-message">MIC-008 bắt đầu</div><div class="mic-log-detail">DUT PB1 · Unit 004</div></div></div><div class="mic-log-item"><span class="mic-time">10:43:02</span><i class="mic-log-mark good"></i><div><div class="mic-log-message">Lượt 1/3 đã lưu</div><div class="mic-log-detail">MIC-008_045_run01.wav</div></div></div><div class="mic-log-item"><span class="mic-time">10:43:41</span><i class="mic-log-mark current"></i><div><div class="mic-log-message">Đang thu lượt 2/3</div><div class="mic-log-detail">00:12 · đang ghi WAV</div></div></div><div class="mic-log-item"><span class="mic-time">—</span><i class="mic-log-mark warn"></i><div><div class="mic-log-message">SPL chưa nhập</div><div class="mic-log-detail">Cần bổ sung trước khi đánh giá</div></div></div></div><div class="mic-log-actions"><button class="mic-btn">Đánh dấu sự kiện</button><button class="mic-btn stop">Dừng lượt</button></div></aside>
+    </div>
+  </section>
+</div>

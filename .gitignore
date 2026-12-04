@@ -1,0 +1,13 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Audio captures and generated tone assets
+*.wav
+Record/
+
+# Local capture analyses and timestamped microphone reports
+*_result.json
+*_48000Hz_2ch.json
+MIC-005_reference_golden_*.csv
+
